@@ -6,6 +6,11 @@ const axios = require("axios")
 
 app.use(cors())
 
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    next();
+});
+
 PORT = 3000;
 
 app.listen(PORT, () => {
